@@ -1,0 +1,93 @@
+/* =====================================================================
+   SGST EPI · identidade visual oficial SG SST (mesmo padrão do SGST Documentos e do SGST Acidentes)
+   Carregado por último. Só muda aparência: cores, marca, brilhos e cantos.
+   Nenhuma regra de dados, entrega, assinatura, estoque ou Firebase é tocada.
+   Para voltar ao visual anterior, basta tirar a linha deste arquivo do index.html.
+
+   Paleta SG SST: azul-escuro da marca #071533 · Azul Institucional #1f6fe5 ·
+   AMARELO/DOURADO ATENÇÃO #f5b800 (cor do SGST EPI) · Cinza Neutro #c9ced6.
+   Vermelho continua reservado aos alertas (NR-26).
+   A coruja e as cores da Tempermax continuam só nos PDFs.
+   ===================================================================== */
+
+:root{
+  --sg-navy-0:#040c22; --sg-navy-1:#071533; --sg-navy-2:#0c1f48; --sg-navy-3:#132c63;
+  --sg-blue:#1f6fe5; --sg-blue-hi:#4d9bff;
+  --sg-gold:#ffc21a; --sg-gold-mid:#e0a200; --sg-gold-lo:#a87400; --sg-gold-btn:#ffcc33; --sg-gold-ink:#1d1400;
+  --sg-glow:0 0 0 1px rgba(255,194,26,.6),0 6px 22px rgba(255,194,26,.3);
+  --font-brand:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;
+
+  /* tema claro */
+  --bg:#eef2f8; --surface:#ffffff; --surface2:#f4f7fc; --ink:#0c1630; --muted:#55607a; --line:#dbe2ee;
+  --head:var(--sg-navy-1); --head-ink:#ffffff;
+  --brand:#071533; --brand-text:#0c1f48; --brand-soft:#fff3cf; --brand-red:var(--sg-gold-mid); --bar:var(--sg-gold-mid);
+  --glass:var(--sg-navy-2); --glass-ink:#ffffff; --glass-soft:#fff3cf; --focus:var(--sg-blue);
+  --stripe:linear-gradient(90deg,var(--sg-gold) 0%,var(--sg-gold) 55%,var(--sg-blue) 100%);
+  --shadow:0 1px 2px rgba(7,21,51,.06),0 1px 4px rgba(7,21,51,.05);
+}
+:root[data-theme=dark]{
+  --bg:#050d22; --surface:#0b1834; --surface2:#112145; --ink:#eaf0fb; --muted:#9fb0d2; --line:#1d3160;
+  --head:#050f27; --brand:#2a4fa8; --brand-text:#ffd35c; --brand-soft:#3a2d08; --brand-red:var(--sg-gold); --bar:var(--sg-gold);
+  --glass:#1d3a7a; --glass-ink:#ffffff; --glass-soft:#3a2d08; --focus:#ffc21a;
+  --blue:#6aa9ff; --blue-soft:#132a5c;
+  --shadow:0 0 0 1px rgba(120,160,255,.05),0 2px 10px rgba(0,0,0,.25);
+}
+:root[data-theme=dark] body{background:radial-gradient(1200px 600px at 85% -10%,rgba(255,194,26,.09),transparent 60%),var(--bg);background-attachment:fixed}
+
+/* ---------- botões ---------- */
+.btn.primary{background:linear-gradient(180deg,var(--sg-gold-btn),var(--sg-gold) 50%,var(--sg-gold-mid));border-color:var(--sg-gold-lo);color:var(--sg-gold-ink);text-shadow:none;font-weight:700}
+.btn.primary:not(:disabled):hover{filter:brightness(1.05);box-shadow:var(--sg-glow)}
+.btn.primary .ic,.btn.primary svg{color:var(--sg-gold-ink)}
+.addbtn{background:linear-gradient(180deg,var(--sg-gold-btn),var(--sg-gold-mid));color:var(--sg-gold-ink)}
+
+/* ---------- cabeçalho ---------- */
+.top{background:linear-gradient(100deg,var(--sg-navy-2) 0%,var(--sg-navy-1) 55%,var(--sg-navy-0) 100%);border-bottom-width:3px!important}
+.top .logo{height:34px;width:34px;border-radius:9px;box-shadow:0 2px 10px rgba(255,194,26,.3)}
+.sg-brand{display:none}
+
+/* menu de baixo (celular/tablet em pé) */
+nav.tabs button[aria-current=page]::before{background:var(--sg-gold);box-shadow:0 0 10px rgba(255,194,26,.6)}
+nav.tabs button[aria-current=page] svg{color:var(--sg-gold-mid)}
+:root[data-theme=dark] nav.tabs button[aria-current=page] svg{color:var(--sg-gold)}
+
+/* ---------- indicadores e cartões ---------- */
+.kpi{border-top-color:var(--sg-gold-mid)}
+.card:hover,.tile:hover,.menu button:hover{border-color:color-mix(in srgb,var(--sg-gold-mid) 45%,var(--line))}
+:root[data-theme=dark] .panel,:root[data-theme=dark] .card,:root[data-theme=dark] .kpi,:root[data-theme=dark] .tile,:root[data-theme=dark] fieldset{
+  background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0)),var(--surface)}
+
+/* ---------- login e boas-vindas (ícone oficial no lugar da coruja) ---------- */
+.owlbadge,.login .owlbadge{width:112px;height:112px;background:none;box-shadow:none;border-radius:26px}
+.owlbadge img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(255,194,26,.3)}
+.pwrow{display:flex;gap:8px;align-items:stretch}
+.pwrow input{flex:1;min-width:0}
+.pwrow .btn{flex:none;min-height:0}
+
+/* ---------- Minha conta ---------- */
+.acc-av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:17px;
+  background:linear-gradient(160deg,var(--sg-navy-2),var(--sg-navy-0));color:var(--sg-gold);box-shadow:0 0 0 2px var(--sg-gold-mid)}
+.acc-err{color:var(--red);font-weight:600;margin:0}
+
+/* ---------- modo apresentação ---------- */
+.pres{background:radial-gradient(1000px 520px at 80% -10%,rgba(255,194,26,.16),transparent 60%),linear-gradient(165deg,#0c1f48 0%,#071533 55%,#030919 100%)!important;--bar:var(--sg-gold);--brand-red:var(--sg-gold)}
+.pres .stripe{background:linear-gradient(90deg,var(--sg-gold),var(--sg-gold) 60%,var(--sg-blue))}
+.cover .what{color:var(--sg-gold)}
+.cover img.sg-cover{border-radius:22%;box-shadow:var(--sg-glow)}
+
+/* =====================================================================
+   TABLET DEITADO / COMPUTADOR (a partir de 900 px): menu lateral azul-escuro da marca
+   ===================================================================== */
+@media(min-width:900px){
+  .sg-brand{display:flex;align-items:center;gap:8px;flex:none;padding-right:12px;margin-right:4px;border-right:1px solid rgba(120,160,255,.18)}
+  .sg-brand span{display:flex;flex-direction:column;line-height:1.05}
+  .sg-brand b{font-family:var(--font-brand);font-style:italic;font-weight:900;font-size:18px;letter-spacing:.02em;
+    background:linear-gradient(180deg,#ffffff 0%,#dfe4ec 45%,#9aa3b2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sg-brand i{color:var(--sg-gold);font-weight:900;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-style:normal}
+
+  nav.tabs{background:linear-gradient(180deg,#0c1f48 0%,#071533 45%,#040c22 100%);border-right:0!important;box-shadow:1px 0 0 rgba(31,111,229,.25)}
+  nav.tabs button{color:#c8d3ee;background:none}
+  nav.tabs button:hover{background:rgba(77,155,255,.10);color:#fff}
+  nav.tabs button[aria-current=page],body:not(.notabs) nav.tabs button[aria-current=page]{background:linear-gradient(90deg,rgba(255,194,26,.24),rgba(255,194,26,.04))!important;color:#fff!important}
+  .top .logo{display:none}
+  nav.tabs button[aria-current=page] svg,:root[data-theme=dark] nav.tabs button[aria-current=page] svg{color:var(--sg-gold)}
+}
